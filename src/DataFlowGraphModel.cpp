@@ -114,10 +114,10 @@ bool DataFlowGraphModel::connectionPossible(ConnectionId const connectionId) con
     auto checkPortBounds = [&](PortType const portType) {
         NodeId const nodeId = getNodeId(portType, connectionId);
         PortIndex const portIndex = getPortIndex(portType, connectionId);
-        
+
         auto it = _models.find(nodeId);
         if (it == _models.end()) return false;
-        
+
         unsigned int portCount = it->second->nPorts(portType);
         return portIndex < portCount;
     };
@@ -145,8 +145,8 @@ bool DataFlowGraphModel::connectionPossible(ConnectionId const connectionId) con
         return connected.empty() || (policy == ConnectionPolicy::Many);
     };
 
-    return getDataType(PortType::Out).id == getDataType(PortType::In).id
-           && portVacant(PortType::Out) && portVacant(PortType::In);
+    return getDataType(PortType::In).equals(getDataType(PortType::Out)) && portVacant(PortType::Out)
+           && portVacant(PortType::In);
 }
 
 void DataFlowGraphModel::addConnection(ConnectionId const connectionId)
