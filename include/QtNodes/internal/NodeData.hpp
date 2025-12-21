@@ -15,8 +15,20 @@ namespace QtNodes {
  */
 struct NODE_EDITOR_PUBLIC NodeDataType
 {
+    NodeDataType() = default;
+    NodeDataType(QString id, QString name, bool any = false)
+        : id(id)
+        , name(name)
+        , anyType(any)
+    {}
     QString id;
     QString name;
+    bool anyType;
+
+    virtual bool equals(const NodeDataType &rl) const
+    {
+        return (this->id == rl.id || anyType || rl.anyType);
+    }
 };
 
 /**
@@ -31,7 +43,7 @@ public:
 
     virtual bool sameType(NodeData const &nodeData) const
     {
-        return (this->type().id == nodeData.type().id);
+        return (this->type().equals(nodeData.type()));
     }
 
     /// Type for inner use
