@@ -25,10 +25,7 @@ struct NODE_EDITOR_PUBLIC NodeDataType
     QString name;
     bool anyType;
 
-    virtual bool equals(const NodeDataType &rl) const
-    {
-        return (this->id == rl.id || anyType || rl.anyType);
-    }
+    virtual bool equals(const NodeDataType &rl) const { return (this->id == rl.id || anyType); }
 };
 
 /**
